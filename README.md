@@ -8,11 +8,10 @@ A documentação completa (requisitos, diagrama UML e formato dos arquivos) est�
 
 | Parte | Tema | Arquivos | Responsável |
 |---|---|---|---|
-| 1 | Veículos e utilitários | `modelo/ItemCusto`, `modelo/Veiculo`, `modelo/Carro`, `modelo/Moto`, `util/Formatador` | _a definir_ |
-| 2 | Manutenções e peças | `modelo/TipoManutencao`, `modelo/Manutencao`, `modelo/Peca` | _a definir_ |
-| 3 | Regras e persistência | `servico/Oficina`, `persistencia/RepositorioArquivo`, `dados/` | _a definir_ |
-| 4 | Interface e execução | `ui/Menu`, `Main`, `executar.bat`, `executar.sh` | _a definir_ |
-| Doc | Documentação | `index.html` | _a definir_ |
+| 1 | Veículos e utilitários | `modelo/ItemCusto`, `modelo/Veiculo`, `modelo/Carro`, `modelo/Moto`, `util/Formatador` | Daniel |
+| 2 | Manutenções e peças | `modelo/TipoManutencao`, `modelo/Manutencao`, `modelo/Peca` | Daniel |
+| 3 | Regras e persistência | `servico/Oficina`, `persistencia/RepositorioArquivo`, `dados/` | Daniela |
+| 4 | Interface e execução | `ui/Menu`, `Main`, `executar.bat`, `executar.sh` | Tommy |
 
 ## Como executar
 
