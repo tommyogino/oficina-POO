@@ -1,0 +1,8 @@
+# Saída da compilação
+bin/
+*.class
+
+# Testes temporários (fora da entrega)
+teste/
+
+# Observação: a pasta dados/ NÃO é ignorada (dados de exemplo versionados)

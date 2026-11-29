@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoLog — Documentação</title>
+<style>
+  :root {
+    --tinta: #16222f;
+    --suave: #52627a;
+    --linha: #d8dfe8;
+    --fundo: #f6f8fb;
+    --cartao: #ffffff;
+    --destaque: #1f5fa8;
+    --destaque-claro: #e6eef8;
+    --uml-borda: #1f3a5f;
+    --uml-linha: #44546a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--tinta);
+    background: var(--fundo);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #12304f 0%, #1f5fa8 100%);
+    color: #fff;
+    padding: 48px 16px 40px;
+  }
+  .conteudo { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header .conteudo { padding: 0; }
+  .selo {
+    display: inline-block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(255,255,255,.15); padding: 4px 12px; border-radius: 999px;
+  }
+  header h1 { font-size: clamp(32px, 6vw, 48px); margin: 14px 0 4px; letter-spacing: -.02em; }
+  header p { margin: 0; font-size: 18px; opacity: .9; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; font-size: 14px; opacity: .92; }
+  .ficha b { font-weight: 600; }
+  nav {
+    position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--linha);
+  }
+  nav .conteudo { display: flex; gap: 4px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; }
+  nav a {
+    white-space: nowrap; color: var(--suave); text-decoration: none; font-size: 14px;
+    padding: 6px 10px; border-radius: 6px;
+  }
+  nav a:hover { background: var(--destaque-claro); color: var(--destaque); }
+  main { padding: 8px 0 48px; }
+  section { padding-top: 36px; }
+  h2 {
+    font-size: 24px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--linha);
+  }
+  h2 span { color: var(--destaque); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  .cartao {
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 18px 22px;
+  }
+  .grade2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--destaque-claro); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
+  .tabela { border: 1px solid var(--linha); border-radius: 10px; overflow-x: auto; }
+  .rf { font-weight: 700; color: var(--destaque); white-space: nowrap; font-family: Consolas, monospace; }
+  code, pre { font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
+  code { background: #eef2f7; padding: 1px 6px; border-radius: 4px; font-size: .92em; }
+  pre {
+    background: #0f1b2a; color: #dce6f2; padding: 16px 18px; border-radius: 10px;
+    overflow-x: auto; font-size: 14px; line-height: 1.5;
+  }
+  .uml {
+    background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow-x: auto; padding: 12px;
+  }
+  .uml svg { display: block; min-width: 960px; width: 100%; height: auto; font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
+  .uml .box { fill: #fff; stroke: var(--uml-borda); stroke-width: 1.4; }
+  .uml .head { fill: var(--destaque-claro); stroke: var(--uml-borda); stroke-width: 1.4; }
+  .uml .sep { stroke: var(--uml-borda); stroke-width: 1; }
+  .uml .ti { font-size: 13px; font-weight: 700; fill: #10233d; }
+  .uml .it, .uml .ab { font-style: italic; }
+  .uml .st { font-size: 11.5px; fill: #4a5d78; }
+  .uml .mb { font-size: 12px; fill: #1c2733; }
+  .uml .lb { font-size: 11.5px; fill: #5a6b80; font-family: "Segoe UI", system-ui, sans-serif; }
+  .uml .ln { fill: none; stroke: var(--uml-linha); stroke-width: 1.4; }
+  .uml .dash { stroke-dasharray: 6 4; }
+  .uml .mk-hollow { fill: #fff; stroke: var(--uml-linha); stroke-width: 1.4; }
+  .uml .mk-open { fill: none; stroke: var(--uml-linha); stroke-width: 1.4; }
+  .uml .mk-fill { fill: var(--uml-linha); stroke: var(--uml-linha); }
+  .legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--suave); margin-top: 10px; }
+  .dica { font-size: 13px; color: var(--suave); margin: 6px 0 0; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  footer { border-top: 1px solid var(--linha); padding: 22px 0; color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteudo">
+    <span class="selo">Programação Orientada a Objetos · Java</span>
+    <h1>AutoLog</h1>
+    <p>Sistema de controle de manutenção de veículos</p>
+    <div class="ficha">
+      <div><b>Tema:</b> Manutenção veicular</div>
+      <div><b>Linguagem:</b> Java 17+</div>
+      <div><b>Interface:</b> menu no terminal</div>
+      <div><b>Persistência:</b> arquivos de texto</div>
+    </div>
+    <!-- Preencha com os nomes da equipe -->
+    <div class="ficha"><div><b>Equipe:</b> Tommy Ogino, ...</div></div>
+  </div>
+</header>
+
+<nav>
+  <div class="conteudo">
+    <a href="#problema">Problema</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#uml">Diagrama UML</a>
+    <a href="#poo">Conceitos de POO</a>
+    <a href="#arquivos">Arquivos</a>
+    <a href="#executar">Como executar</a>
+  </div>
+</nav>
+
+<main class="conteudo">
+
+  <section id="identificacao">
+    <h2><span>1</span>Identificação</h2>
+    <div class="grade2">
+      <div class="cartao">
+        <h3 style="margin-top:0">Nome do projeto</h3>
+        <p style="margin:0"><b>AutoLog</b> — Sistema de Controle de Manutenção de Veículos.</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Tema escolhido</h3>
+        <p style="margin:0">Manutenção veicular: gestão do histórico de serviços, peças e custos de carros e motos,
+          com alertas de manutenção preventiva por quilometragem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problema">
+    <h2><span>2</span>Descrição do problema</h2>
+    <p>Grande parte dos proprietários de veículos, e até pequenas frotas de empresas, não mantém um registro organizado
+      das manutenções realizadas. As informações ficam espalhadas em notas fiscais, adesivos no para-brisa ou na memória
+      do dono. Com isso, fica difícil saber quando foi a última troca de óleo, quanto já se gastou com o veículo ou
+      quais peças foram substituídas.</p>
+    <p>A consequência é a perda de prazos de manutenção preventiva. Atrasar uma troca de óleo ou uma revisão acelera o
+      desgaste do motor e de outros componentes, gera consertos mais caros e pode comprometer a segurança. Além disso,
+      a falta de histórico reduz o valor de revenda do veículo, já que o comprador não tem como comprovar os cuidados
+      realizados.</p>
+  </section>
+
+  <section id="objetivo">
+    <h2><span>3</span>Objetivo do sistema</h2>
+    <p>O AutoLog tem como finalidade centralizar o histórico de manutenção de carros e motos em uma aplicação de terminal
+      simples. O sistema permite cadastrar veículos, registrar cada serviço com as peças utilizadas e o valor da mão de
+      obra, consultar o histórico completo e acompanhar os gastos. A partir da quilometragem atual, ele calcula quando
+      deve ocorrer a próxima troca de óleo e a próxima revisão, avisando o usuário sobre manutenções próximas ou vencidas.</p>
+    <p>Todos os dados são gravados em arquivos de texto e carregados automaticamente na próxima execução, de modo que
+      nenhuma informação se perde ao encerrar o programa.</p>
+  </section>
+
+  <section id="requisitos">
+    <h2><span>4</span>Requisitos funcionais</h2>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Código</th><th>Requisito</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td class="rf">RF01</td><td>Cadastrar veículo</td>
+            <td>O sistema deve permitir cadastrar carros e motos com placa, marca, modelo, ano e quilometragem atual.
+              Para carros, informa-se o número de portas; para motos, as cilindradas. A placa deve ser válida
+              (padrão antigo ou Mercosul) e não pode se repetir.</td></tr>
+          <tr><td class="rf">RF02</td><td>Listar veículos</td>
+            <td>O sistema deve exibir todos os veículos cadastrados, com seus dados principais e a quantidade de
+              manutenções registradas.</td></tr>
+          <tr><td class="rf">RF03</td><td>Atualizar quilometragem</td>
+            <td>O sistema deve permitir atualizar a quilometragem de um veículo, impedindo que o novo valor seja menor
+              que o atual.</td></tr>
+          <tr><td class="rf">RF04</td><td>Remover veículo</td>
+            <td>O sistema deve permitir remover um veículo mediante confirmação do usuário, excluindo também o seu
+              histórico de manutenções.</td></tr>
+          <tr><td class="rf">RF05</td><td>Registrar manutenção</td>
+            <td>O sistema deve registrar uma manutenção para um veículo, informando tipo (troca de óleo, revisão,
+              freios, pneus, suspensão, elétrica ou outros), data, quilometragem, descrição, valor da mão de obra e
+              as peças utilizadas (nome, quantidade e valor unitário).</td></tr>
+          <tr><td class="rf">RF06</td><td>Consultar histórico</td>
+            <td>O sistema deve exibir o histórico de manutenções de um veículo em ordem cronológica, detalhando
+              peças, mão de obra e o custo total acumulado.</td></tr>
+          <tr><td class="rf">RF07</td><td>Alertar próxima manutenção</td>
+            <td>O sistema deve calcular, para cada veículo, a quilometragem da próxima troca de óleo e da próxima
+              revisão, classificando cada uma como OK, PRÓXIMA (faltam até 1.000 km), VENCIDA ou SEM REGISTRO.
+              Os intervalos dependem do tipo de veículo (carro: óleo a cada 10.000 km e revisão a cada 20.000 km;
+              moto: óleo a cada 3.000 km e revisão a cada 6.000 km).</td></tr>
+          <tr><td class="rf">RF08</td><td>Relatório de custos</td>
+            <td>O sistema deve apresentar o custo total de manutenção por veículo, por tipo de manutenção e o total
+              geral.</td></tr>
+          <tr><td class="rf">RF09</td><td>Persistir dados em arquivo</td>
+            <td>O sistema deve gravar veículos, manutenções e peças em arquivos de texto a cada alteração e
+              carregá-los automaticamente ao iniciar, mantendo os dados entre execuções.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="uml">
+    <h2><span>5</span>Diagrama de classes UML</h2>
+    <p>O diagrama abaixo reflete exatamente as classes implementadas no código-fonte (pacote <code>manutencao</code>).</p>
+    <div class="uml">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1399 1173" role="img" aria-label="Diagrama de classes UML do AutoLog">
+<defs>
+<marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" class="mk-hollow"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" class="mk-open"/></marker>
+<marker id="dfill" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6 L10 1 L19 6 L10 11 Z" class="mk-fill"/></marker>
+<marker id="dhollow" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 6 L10 1 L19 6 L10 11 Z" class="mk-hollow"/></marker>
+</defs>
+<path d="M 244.4 40.0 L 290.0 40.0" class="ln dash" marker-end="url(#open)"/>
+<text x="267.2" y="34.0" class="lb" text-anchor="middle">«cria»</text>
+<path d="M 543.6 40.0 L 620.0 40.0" class="ln" marker-end="url(#open)"/>
+<text x="581.8" y="34.0" class="lb" text-anchor="middle">oficina</text>
+<text x="614.0" y="56.0" class="lb" text-anchor="end">1</text>
+<path d="M 968.5 40.0 L 1060.0 40.0" class="ln" marker-end="url(#open)"/>
+<text x="1014.2" y="34.0" class="lb" text-anchor="middle">repositorio</text>
+<text x="1054.0" y="56.0" class="lb" text-anchor="end">1</text>
+<path d="M 660.0 319.0 L 660.0 413.0 L 140.0 413.0 L 140.0 530.0" class="ln" marker-start="url(#dhollow)" marker-end="url(#open)"/>
+<text x="666.0" y="349.0" class="lb" text-anchor="start">1</text>
+<text x="146.0" y="522.0" class="lb" text-anchor="start">0..*  veiculos</text>
+<path d="M 305.8 530.0 L 305.8 490.0" class="ln dash"/>
+<path d="M 689.5 530.0 L 689.5 490.0" class="ln dash"/>
+<path d="M 1135.0 530.0 L 1135.0 490.0" class="ln dash"/>
+<path d="M 305.8 490.0 L 1135.0 490.0" class="ln dash"/>
+<path d="M 945.9 490.0 L 945.9 462.0" class="ln dash" marker-end="url(#tri)"/>
+<text x="953.9" y="482.0" class="lb" text-anchor="start">«implementa»</text>
+<path d="M 375.8 590.0 L 570.0 590.0" class="ln" marker-start="url(#dfill)" marker-end="url(#open)"/>
+<text x="399.8" y="584.0" class="lb" text-anchor="start">1</text>
+<text x="564.0" y="584.0" class="lb" text-anchor="end">0..*</text>
+<text x="472.9" y="608.0" class="lb" text-anchor="middle">historico</text>
+<path d="M 809.0 590.0 L 1010.0 590.0" class="ln" marker-start="url(#dfill)" marker-end="url(#open)"/>
+<text x="833.0" y="584.0" class="lb" text-anchor="start">1</text>
+<text x="1004.0" y="584.0" class="lb" text-anchor="end">0..*</text>
+<text x="909.5" y="608.0" class="lb" text-anchor="middle">pecas</text>
+<path d="M 146.8 919.0 L 146.8 881.0" class="ln"/>
+<path d="M 436.8 919.0 L 436.8 881.0" class="ln"/>
+<path d="M 146.8 881.0 L 436.8 881.0" class="ln"/>
+<path d="M 197.9 881.0 L 197.9 849.0" class="ln" marker-end="url(#tri)"/>
+<path d="M 697.6 747.0 L 697.6 919.0" class="ln" marker-end="url(#open)"/>
+<text x="705.6" y="769.0" class="lb" text-anchor="start">tipo</text>
+<text x="705.6" y="909.0" class="lb" text-anchor="start">1</text>
+<rect x="20" y="0" width="224.4" height="64" class="box"/>
+<rect x="20" y="0" width="224.4" height="27" class="head"/>
+<text x="132.2" y="17.0" class="ti" text-anchor="middle">Main</text>
+<line x1="20" y1="27" x2="244.4" y2="27" class="sep"/>
+<line x1="20" y1="37" x2="244.4" y2="37" class="sep"/>
+<text x="30.0" y="55.0" class="mb" text-anchor="start">+ main(args: String[]): void</text>
+<rect x="290" y="0" width="253.6" height="251" class="box"/>
+<rect x="290" y="0" width="253.6" height="27" class="head"/>
+<text x="416.8" y="17.0" class="ti" text-anchor="middle">Menu</text>
+<line x1="290" y1="27" x2="543.6" y2="27" class="sep"/>
+<text x="300.0" y="45.0" class="mb" text-anchor="start">- oficina: Oficina</text>
+<text x="300.0" y="62.0" class="mb" text-anchor="start">- entrada: Scanner</text>
+<line x1="290" y1="71" x2="543.6" y2="71" class="sep"/>
+<text x="300.0" y="89.0" class="mb" text-anchor="start">+ iniciar(): void</text>
+<text x="300.0" y="106.0" class="mb" text-anchor="start">- executar(opcao: int): void</text>
+<text x="300.0" y="123.0" class="mb" text-anchor="start">- cadastrarVeiculo(): void</text>
+<text x="300.0" y="140.0" class="mb" text-anchor="start">- registrarManutencao(): void</text>
+<text x="300.0" y="157.0" class="mb" text-anchor="start">- consultarHistorico(): void</text>
+<text x="300.0" y="174.0" class="mb" text-anchor="start">- exibirAlertas(): void</text>
+<text x="300.0" y="191.0" class="mb" text-anchor="start">- exibirRelatorioCustos(): void</text>
+<text x="300.0" y="208.0" class="mb" text-anchor="start">- lerInteiro(msg, min, max): int</text>
+<text x="300.0" y="225.0" class="mb" text-anchor="start">- lerDecimal(msg): double</text>
+<text x="300.0" y="242.0" class="mb" text-anchor="start">- lerData(msg): LocalDate</text>
+<rect x="620" y="0" width="348.5" height="319" class="box"/>
+<rect x="620" y="0" width="348.5" height="27" class="head"/>
+<text x="794.2" y="17.0" class="ti" text-anchor="middle">Oficina</text>
+<line x1="620" y1="27" x2="968.5" y2="27" class="sep"/>
+<text x="630.0" y="45.0" class="mb" text-anchor="start">- nome: String</text>
+<text x="630.0" y="62.0" class="mb" text-anchor="start">- veiculos: List&lt;Veiculo&gt;</text>
+<text x="630.0" y="79.0" class="mb" text-anchor="start">- repositorio: RepositorioArquivo</text>
+<text x="630.0" y="96.0" class="mb" text-anchor="start">- proximoIdManutencao: int</text>
+<line x1="620" y1="105" x2="968.5" y2="105" class="sep"/>
+<text x="630.0" y="123.0" class="mb" text-anchor="start">+ cadastrarVeiculo(v: Veiculo): void</text>
+<text x="630.0" y="140.0" class="mb" text-anchor="start">+ buscarVeiculo(placa): Optional&lt;Veiculo&gt;</text>
+<text x="630.0" y="157.0" class="mb" text-anchor="start">+ obterVeiculo(placa: String): Veiculo</text>
+<text x="630.0" y="174.0" class="mb" text-anchor="start">+ listarVeiculos(): List&lt;Veiculo&gt;</text>
+<text x="630.0" y="191.0" class="mb" text-anchor="start">+ atualizarQuilometragem(placa, km): void</text>
+<text x="630.0" y="208.0" class="mb" text-anchor="start">+ removerVeiculo(placa): Veiculo</text>
+<text x="630.0" y="225.0" class="mb" text-anchor="start">+ registrarManutencao(placa, tipo, data,</text>
+<text x="630.0" y="242.0" class="mb" text-anchor="start">      km, desc, maoDeObra, pecas): Manutencao</text>
+<text x="630.0" y="259.0" class="mb" text-anchor="start">+ gerarAlertas(): List&lt;String&gt;</text>
+<text x="630.0" y="276.0" class="mb" text-anchor="start">+ calcularCustoTotal(): double</text>
+<text x="630.0" y="293.0" class="mb" text-anchor="start">+ calcularCustoPorTipo(): Map&lt;Tipo, Double&gt;</text>
+<text x="630.0" y="310.0" class="mb" text-anchor="start">- salvar(): void</text>
+<rect x="1060" y="0" width="319.3" height="200" class="box"/>
+<rect x="1060" y="0" width="319.3" height="27" class="head"/>
+<text x="1219.7" y="17.0" class="ti" text-anchor="middle">RepositorioArquivo</text>
+<line x1="1060" y1="27" x2="1379.3" y2="27" class="sep"/>
+<text x="1070.0" y="45.0" class="mb" text-anchor="start">- pasta: Path</text>
+<text x="1070.0" y="62.0" class="mb" text-anchor="start">- arquivoVeiculos: Path</text>
+<text x="1070.0" y="79.0" class="mb" text-anchor="start">- arquivoManutencoes: Path</text>
+<text x="1070.0" y="96.0" class="mb" text-anchor="start">- arquivoPecas: Path</text>
+<line x1="1060" y1="105" x2="1379.3" y2="105" class="sep"/>
+<text x="1070.0" y="123.0" class="mb" text-anchor="start">+ salvar(veiculos: List&lt;Veiculo&gt;): void</text>
+<text x="1070.0" y="140.0" class="mb" text-anchor="start">+ carregar(): List&lt;Veiculo&gt;</text>
+<text x="1070.0" y="157.0" class="mb" text-anchor="start">- criarVeiculo(campos: String[]): Veiculo</text>
+<text x="1070.0" y="174.0" class="mb" text-anchor="start">- lerArquivo(arq: Path): List&lt;String[]&gt;</text>
+<text x="1070.0" y="191.0" class="mb" text-anchor="start">- limpar(texto: String): String</text>
+<rect x="830" y="364" width="231.7" height="98" class="box"/>
+<rect x="830" y="364" width="231.7" height="44" class="head"/>
+<text x="945.9" y="381.0" class="st" text-anchor="middle">«interface»</text>
+<text x="945.9" y="398.0" class="ti it" text-anchor="middle">ItemCusto</text>
+<line x1="830" y1="408" x2="1061.7" y2="408" class="sep"/>
+<line x1="830" y1="418" x2="1061.7" y2="418" class="sep"/>
+<text x="840.0" y="436.0" class="mb" text-anchor="start">+ calcularCusto(): double</text>
+<text x="840.0" y="453.0" class="mb" text-anchor="start">+ getCustoFormatado(): String</text>
+<rect x="20" y="530" width="355.8" height="319" class="box"/>
+<rect x="20" y="530" width="355.8" height="44" class="head"/>
+<text x="197.9" y="547.0" class="st" text-anchor="middle">{abstract}</text>
+<text x="197.9" y="564.0" class="ti it" text-anchor="middle">Veiculo</text>
+<line x1="20" y1="574" x2="375.8" y2="574" class="sep"/>
+<text x="30.0" y="592.0" class="mb" text-anchor="start">- placa: String</text>
+<text x="30.0" y="609.0" class="mb" text-anchor="start">- marca: String</text>
+<text x="30.0" y="626.0" class="mb" text-anchor="start">- modelo: String</text>
+<text x="30.0" y="643.0" class="mb" text-anchor="start">- ano: int</text>
+<text x="30.0" y="660.0" class="mb" text-anchor="start">- quilometragem: int</text>
+<text x="30.0" y="677.0" class="mb" text-anchor="start">- historico: List&lt;Manutencao&gt;</text>
+<line x1="20" y1="686" x2="375.8" y2="686" class="sep"/>
+<text x="30.0" y="704.0" class="mb ab" text-anchor="start">+ getTipo(): String {abstract}</text>
+<text x="30.0" y="721.0" class="mb ab" text-anchor="start">+ getIntervaloTrocaOleoKm(): int {abstract}</text>
+<text x="30.0" y="738.0" class="mb ab" text-anchor="start">+ getIntervaloRevisaoKm(): int {abstract}</text>
+<text x="30.0" y="755.0" class="mb" text-anchor="start">+ atualizarQuilometragem(km: int): void</text>
+<text x="30.0" y="772.0" class="mb" text-anchor="start">+ adicionarManutencao(m: Manutencao): void</text>
+<text x="30.0" y="789.0" class="mb" text-anchor="start">+ getUltimaManutencao(t): Optional&lt;Manutencao&gt;</text>
+<text x="30.0" y="806.0" class="mb" text-anchor="start">+ calcularProximaManutencaoKm(t): int</text>
+<text x="30.0" y="823.0" class="mb" text-anchor="start">+ calcularCusto(): double</text>
+<text x="30.0" y="840.0" class="mb" text-anchor="start">+ normalizarPlaca(placa): String {static}</text>
+<rect x="570" y="530" width="239.0" height="217" class="box"/>
+<rect x="570" y="530" width="239.0" height="27" class="head"/>
+<text x="689.5" y="547.0" class="ti" text-anchor="middle">Manutencao</text>
+<line x1="570" y1="557" x2="809.0" y2="557" class="sep"/>
+<text x="580.0" y="575.0" class="mb" text-anchor="start">- id: int</text>
+<text x="580.0" y="592.0" class="mb" text-anchor="start">- data: LocalDate</text>
+<text x="580.0" y="609.0" class="mb" text-anchor="start">- tipo: TipoManutencao</text>
+<text x="580.0" y="626.0" class="mb" text-anchor="start">- quilometragem: int</text>
+<text x="580.0" y="643.0" class="mb" text-anchor="start">- descricao: String</text>
+<text x="580.0" y="660.0" class="mb" text-anchor="start">- valorMaoDeObra: double</text>
+<text x="580.0" y="677.0" class="mb" text-anchor="start">- pecas: List&lt;Peca&gt;</text>
+<line x1="570" y1="686" x2="809.0" y2="686" class="sep"/>
+<text x="580.0" y="704.0" class="mb" text-anchor="start">+ adicionarPeca(p: Peca): void</text>
+<text x="580.0" y="721.0" class="mb" text-anchor="start">+ calcularCustoPecas(): double</text>
+<text x="580.0" y="738.0" class="mb" text-anchor="start">+ calcularCusto(): double</text>
+<rect x="1010" y="530" width="250.0" height="115" class="box"/>
+<rect x="1010" y="530" width="250.0" height="27" class="head"/>
+<text x="1135.0" y="547.0" class="ti" text-anchor="middle">Peca</text>
+<line x1="1010" y1="557" x2="1260.0" y2="557" class="sep"/>
+<text x="1020.0" y="575.0" class="mb" text-anchor="start">- nome: String</text>
+<text x="1020.0" y="592.0" class="mb" text-anchor="start">- quantidade: int</text>
+<text x="1020.0" y="609.0" class="mb" text-anchor="start">- valorUnitario: double</text>
+<line x1="1010" y1="618" x2="1260.0" y2="618" class="sep"/>
+<text x="1020.0" y="636.0" class="mb" text-anchor="start">+ calcularCusto(): double</text>
+<rect x="20" y="919" width="253.6" height="115" class="box"/>
+<rect x="20" y="919" width="253.6" height="27" class="head"/>
+<text x="146.8" y="936.0" class="ti" text-anchor="middle">Carro</text>
+<line x1="20" y1="946" x2="273.6" y2="946" class="sep"/>
+<text x="30.0" y="964.0" class="mb" text-anchor="start">- numeroPortas: int</text>
+<line x1="20" y1="973" x2="273.6" y2="973" class="sep"/>
+<text x="30.0" y="991.0" class="mb" text-anchor="start">+ getTipo(): String</text>
+<text x="30.0" y="1008.0" class="mb" text-anchor="start">+ getIntervaloTrocaOleoKm(): int</text>
+<text x="30.0" y="1025.0" class="mb" text-anchor="start">+ getIntervaloRevisaoKm(): int</text>
+<rect x="310" y="919" width="253.6" height="115" class="box"/>
+<rect x="310" y="919" width="253.6" height="27" class="head"/>
+<text x="436.8" y="936.0" class="ti" text-anchor="middle">Moto</text>
+<line x1="310" y1="946" x2="563.6" y2="946" class="sep"/>
+<text x="320.0" y="964.0" class="mb" text-anchor="start">- cilindradas: int</text>
+<line x1="310" y1="973" x2="563.6" y2="973" class="sep"/>
+<text x="320.0" y="991.0" class="mb" text-anchor="start">+ getTipo(): String</text>
+<text x="320.0" y="1008.0" class="mb" text-anchor="start">+ getIntervaloTrocaOleoKm(): int</text>
+<text x="320.0" y="1025.0" class="mb" text-anchor="start">+ getIntervaloRevisaoKm(): int</text>
+<rect x="600" y="919" width="195.2" height="234" class="box"/>
+<rect x="600" y="919" width="195.2" height="44" class="head"/>
+<text x="697.6" y="936.0" class="st" text-anchor="middle">«enumeration»</text>
+<text x="697.6" y="953.0" class="ti" text-anchor="middle">TipoManutencao</text>
+<line x1="600" y1="963" x2="795.2" y2="963" class="sep"/>
+<text x="610.0" y="981.0" class="mb" text-anchor="start">TROCA_OLEO</text>
+<text x="610.0" y="998.0" class="mb" text-anchor="start">REVISAO</text>
+<text x="610.0" y="1015.0" class="mb" text-anchor="start">FREIOS</text>
+<text x="610.0" y="1032.0" class="mb" text-anchor="start">PNEUS</text>
+<text x="610.0" y="1049.0" class="mb" text-anchor="start">SUSPENSAO</text>
+<text x="610.0" y="1066.0" class="mb" text-anchor="start">ELETRICA</text>
+<text x="610.0" y="1083.0" class="mb" text-anchor="start">OUTROS</text>
+<text x="610.0" y="1100.0" class="mb" text-anchor="start">- descricao: String</text>
+<line x1="600" y1="1109" x2="795.2" y2="1109" class="sep"/>
+<text x="610.0" y="1127.0" class="mb" text-anchor="start">+ getDescricao(): String</text>
+<text x="610.0" y="1144.0" class="mb" text-anchor="start">+ isPeriodica(): boolean</text>
+<rect x="1010" y="919" width="239.0" height="115" class="box"/>
+<rect x="1010" y="919" width="239.0" height="44" class="head"/>
+<text x="1129.5" y="936.0" class="st" text-anchor="middle">«utility»</text>
+<text x="1129.5" y="953.0" class="ti" text-anchor="middle">Formatador</text>
+<line x1="1010" y1="963" x2="1249.0" y2="963" class="sep"/>
+<line x1="1010" y1="973" x2="1249.0" y2="973" class="sep"/>
+<text x="1020.0" y="991.0" class="mb" text-anchor="start">+ moeda(valor: double): String</text>
+<text x="1020.0" y="1008.0" class="mb" text-anchor="start">+ km(km: int): String</text>
+<text x="1020.0" y="1025.0" class="mb" text-anchor="start">+ data(d: LocalDate): String</text>
+</svg>
+    </div>
+    <p class="dica">Em telas pequenas, role o diagrama para os lados.</p>
+    <div class="legenda">
+      <span>── ▷ Herança</span>
+      <span>- - ▷ Realização (interface)</span>
+      <span>◆── Composição</span>
+      <span>◇── Agregação</span>
+      <span>──&gt; Associação</span>
+      <span>- - &gt; Dependência</span>
+      <span>+ público · - privado</span>
+    </div>
+
+    <h3>Classes e responsabilidades</h3>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Classe</th><th>Pacote</th><th>Responsabilidade</th></tr></thead>
+        <tbody>
+          <tr><td><code>Veiculo</code></td><td>modelo</td><td>Classe abstrata com os dados comuns de um veículo e o seu histórico de manutenções. Calcula a próxima manutenção e o custo total.</td></tr>
+          <tr><td><code>Carro</code></td><td>modelo</td><td>Especialização de <code>Veiculo</code>; guarda o número de portas e define os intervalos de manutenção de carros.</td></tr>
+          <tr><td><code>Moto</code></td><td>modelo</td><td>Especialização de <code>Veiculo</code>; guarda as cilindradas e define os intervalos de manutenção de motos.</td></tr>
+          <tr><td><code>Manutencao</code></td><td>modelo</td><td>Representa um serviço realizado: data, tipo, quilometragem, descrição, mão de obra e peças.</td></tr>
+          <tr><td><code>Peca</code></td><td>modelo</td><td>Peça utilizada em uma manutenção, com quantidade e valor unitário.</td></tr>
+          <tr><td><code>TipoManutencao</code></td><td>modelo</td><td>Enumeração dos tipos de serviço; indica quais são periódicos (geram alerta).</td></tr>
+          <tr><td><code>ItemCusto</code></td><td>modelo</td><td>Interface para tudo que tem custo calculável (peça, manutenção e veículo).</td></tr>
+          <tr><td><code>Oficina</code></td><td>servico</td><td>Gerencia a coleção de veículos, aplica as regras de negócio, gera alertas e relatórios e aciona a gravação dos dados.</td></tr>
+          <tr><td><code>RepositorioArquivo</code></td><td>persistencia</td><td>Lê e grava os dados nos arquivos <code>veiculos.txt</code>, <code>manutencoes.txt</code> e <code>pecas.txt</code>.</td></tr>
+          <tr><td><code>Menu</code></td><td>ui</td><td>Interação com o usuário pelo terminal: exibe opções, lê e valida entradas.</td></tr>
+          <tr><td><code>Formatador</code></td><td>util</td><td>Formata moeda (R$), quilometragem e datas no padrão brasileiro. Usada pelas classes de modelo, serviço e interface.</td></tr>
+          <tr><td><code>Main</code></td><td>(raiz)</td><td>Ponto de entrada: cria o repositório, a oficina e o menu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Relacionamentos</h3>
+    <ul>
+      <li><b>Herança:</b> <code>Carro</code> e <code>Moto</code> herdam de <code>Veiculo</code>.</li>
+      <li><b>Realização:</b> <code>Veiculo</code>, <code>Manutencao</code> e <code>Peca</code> implementam a interface <code>ItemCusto</code>.</li>
+      <li><b>Composição:</b> um <code>Veiculo</code> é composto por 0..* <code>Manutencao</code> (ao remover o veículo, o histórico também é removido); uma <code>Manutencao</code> é composta por 0..* <code>Peca</code>.</li>
+      <li><b>Agregação:</b> a <code>Oficina</code> agrega 0..* <code>Veiculo</code>.</li>
+      <li><b>Associação:</b> <code>Menu</code> usa uma <code>Oficina</code>; <code>Oficina</code> usa um <code>RepositorioArquivo</code>; cada <code>Manutencao</code> possui um <code>TipoManutencao</code>.</li>
+      <li><b>Dependência:</b> <code>Main</code> cria o <code>Menu</code> (e também a <code>Oficina</code> e o <code>RepositorioArquivo</code>).</li>
+    </ul>
+  </section>
+
+  <section id="poo">
+    <h2><span>6</span>Conceitos de orientação a objetos aplicados</h2>
+    <div class="grade2">
+      <div class="cartao">
+        <h3 style="margin-top:0">Encapsulamento</h3>
+        <p style="margin:0">Todos os atributos são <code>private</code>. O acesso é feito por getters e setters que validam
+          os dados (placa no formato correto, ano válido, valores não negativos). O histórico é exposto apenas como
+          lista somente leitura (<code>Collections.unmodifiableList</code>).</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Herança</h3>
+        <p style="margin:0"><code>Carro</code> e <code>Moto</code> reaproveitam atributos e comportamentos de
+          <code>Veiculo</code> e acrescentam seus próprios atributos (portas e cilindradas).</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Abstração</h3>
+        <p style="margin:0"><code>Veiculo</code> é abstrata: não existe um “veículo genérico”. Os métodos
+          <code>getTipo()</code> e os intervalos de manutenção são abstratos e implementados nas subclasses.</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Polimorfismo</h3>
+        <p style="margin:0"><code>calcularProximaManutencaoKm()</code> chama <code>getIntervaloTrocaOleoKm()</code>; o
+          resultado muda conforme o objeto ser <code>Carro</code> (10.000 km) ou <code>Moto</code> (3.000 km).
+          <code>calcularCusto()</code> também é polimórfico via a interface <code>ItemCusto</code>.</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Interface</h3>
+        <p style="margin:0"><code>ItemCusto</code> define o contrato <code>calcularCusto()</code> e oferece o método
+          <code>default</code> <code>getCustoFormatado()</code>, reaproveitado pelas três classes que a implementam.</p>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Separação de responsabilidades</h3>
+        <p style="margin:0">Modelo (entidades), serviço (regras), persistência (arquivos) e interface (menu) ficam em
+          pacotes diferentes. O menu não sabe como os dados são gravados, e o repositório não sabe como são exibidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="arquivos">
+    <h2><span>7</span>Armazenamento em arquivos</h2>
+    <p>Os dados ficam na pasta <code>dados/</code>, em três arquivos de texto (UTF-8) com campos separados por
+      ponto e vírgula. Linhas iniciadas com <code>#</code> são cabeçalhos e são ignoradas na leitura. A gravação ocorre
+      logo após cada alteração (cadastro, atualização, remoção ou nova manutenção), e a leitura acontece ao iniciar o
+      sistema.</p>
+<pre># dados/veiculos.txt
+CARRO;ABC1D23;Honda;Civic;2010;152300;4
+MOTO;QWE4567;Yamaha;Fazer 250;2019;41200;250
+
+# dados/manutencoes.txt
+1;ABC1D23;2026-03-10;TROCA_OLEO;143000;60.0;Óleo 5W30 sintético, filtro
+
+# dados/pecas.txt
+1;Óleo 5W30;4;42.9
+1;Filtro de óleo;1;35.0</pre>
+  </section>
+
+  <section id="executar">
+    <h2><span>8</span>Como executar</h2>
+    <p>Requisito: <b>JDK 17 ou superior</b> instalado. O repositório já traz dados de exemplo na pasta
+      <code>dados/</code>.</p>
+    <h3>Windows</h3>
+    <p>Dê dois cliques em <code>executar.bat</code> ou, no terminal, dentro da pasta do projeto:</p>
+<pre>executar.bat</pre>
+    <h3>Linux / macOS</h3>
+<pre>./executar.sh</pre>
+    <h3>Manualmente</h3>
+<pre>javac -encoding UTF-8 -d bin src/manutencao/*.java src/manutencao/*/*.java
+java -cp bin manutencao.Main</pre>
+    <h3>Estrutura do projeto</h3>
+<pre>autolog/
+├── index.html               ← esta documentação (GitHub Pages)
+├── README.md
+├── executar.bat / executar.sh
+├── dados/                   ← arquivos de dados (persistência)
+└── src/manutencao/
+    ├── Main.java
+    ├── modelo/       Veiculo, Carro, Moto, Manutencao, Peca, TipoManutencao, ItemCusto
+    ├── servico/      Oficina
+    ├── persistencia/ RepositorioArquivo
+    ├── ui/           Menu
+    └── util/         Formatador</pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="conteudo">AutoLog · Trabalho de Programação Orientada a Objetos · Centro Universitário Univille · 2026</div>
+</footer>
+
+</body>
+</html>
