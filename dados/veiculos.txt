@@ -1,0 +1,4 @@
+# tipo;placa;marca;modelo;ano;quilometragem;portas(carro)/cilindradas(moto)
+CARRO;ABC1D23;Honda;Civic;2010;152300;4
+MOTO;QWE4567;Yamaha;Fazer 250;2019;41200;250
+CARRO;BRA2E19;Fiat;Uno;2015;87000;4

@@ -1,0 +1,8 @@
+# idManutencao;nome;quantidade;valorUnitario
+1;Óleo 5W30;4;42.9
+1;Filtro de óleo;1;35.0
+2;Filtro de ar;1;58.0
+2;Velas de ignição;4;32.5
+3;Óleo 10W40;1;39.9
+3;Filtro de óleo moto;1;28.0
+4;Pastilha de freio dianteira;1;95.0
