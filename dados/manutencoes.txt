@@ -1,5 +1,6 @@
 # id;placa;data;tipo;quilometragem;maoDeObra;descricao
-1;ABC1D23;2026-03-10;TROCA_OLEO;143000;60.0;Óleo 5W30 sintético, filtro
 2;ABC1D23;2025-11-20;REVISAO;140000;350.0;Revisão dos 140 mil km
+1;ABC1D23;2026-03-10;TROCA_OLEO;143000;60.0;Óleo 5W30 sintético, filtro
 3;QWE4567;2026-01-15;TROCA_OLEO;37500;40.0;Troca de óleo e filtro
 4;QWE4567;2026-06-02;FREIOS;40100;80.0;Pastilhas dianteiras
+5;ABC1E23;2026-12-01;ELETRICA;10000;2000.0;

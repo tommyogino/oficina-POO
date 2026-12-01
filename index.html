@@ -107,8 +107,7 @@
       <div><b>Interface:</b> menu no terminal</div>
       <div><b>Persistência:</b> arquivos de texto</div>
     </div>
-    <!-- Preencha com os nomes da equipe -->
-    <div class="ficha"><div><b>Equipe:</b> Tommy Ogino, ...</div></div>
+        <div class="ficha"><div><b>Equipe:</b> Daniel, Daniela e Tommy Ogino</div></div>
   </div>
 </header>
 
@@ -452,9 +451,11 @@
     <div class="grade2">
       <div class="cartao">
         <h3 style="margin-top:0">Encapsulamento</h3>
-        <p style="margin:0">Todos os atributos são <code>private</code>. O acesso é feito por getters e setters que validam
-          os dados (placa no formato correto, ano válido, valores não negativos). O histórico é exposto apenas como
-          lista somente leitura (<code>Collections.unmodifiableList</code>).</p>
+        <p style="margin:0">Todos os atributos são <code>private</code>. Os valores são validados no construtor
+          (placa no formato correto, ano válido, valores não negativos) e expostos apenas por getters; não há setters
+          públicos, então um objeto nunca fica em estado inválido. A única alteração permitida após a criação passa por
+          métodos com regra, como <code>atualizarQuilometragem()</code>, que impede reduzir a quilometragem. As listas
+          são expostas somente para leitura (<code>Collections.unmodifiableList</code>).</p>
       </div>
       <div class="cartao">
         <h3 style="margin-top:0">Herança</h3>
